@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オンガチャ｜めじるし・メロジョイ・ボンボンが当たる女子向けオンラインガチャ</title>
+<meta name="description" content="めじるし・メロジョイ・ボンボンなど女子向けアイテムが当たるオンラインガチャ「オンガチャ」。スマホからいつでも遊べて、当たった商品は自宅に届きます。">
+<!-- TODO: 実際に公開するURLが決まり次第、canonical / OGP を差し替えてください -->
+<link rel="canonical" href="https://on-gacha.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="オンガチャ｜めじるし・メロジョイ・ボンボンが当たる女子向けオンラインガチャ">
+<meta property="og:description" content="めじるし・メロジョイ・ボンボンなど女子向けアイテムが当たるオンラインガチャ。スマホで1分、当たった商品は自宅に届きます。">
+<meta property="og:url" content="https://on-gacha.com/girls">
+<meta property="og:site_name" content="オンガチャ">
+<style>
+  @font-face{
+    font-family:"Futehodo-MaruGothic";
+    src:url("Futehodo-MaruGothic.ttf") format("truetype");
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root{
+    --pink:#FF4D8D;
+    --pink-dark:#E23B77;
+    --purple:#1E76B8;
+    --blue:#C97B1E;
+    --gradient:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.45), rgba(0,0,0,0) 28%),
+      linear-gradient(135deg, #FF7AA8 0%, #8FD3FF 46%, #FFD36E 100%);
+    --ink:#1F1B24;
+    --ink-soft:#5B5568;
+    --bg:#FFFFFF;
+    --bg-soft:#F7F5FB;
+    --card-border:#ECE8F5;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --font-display: "Futehodo-MaruGothic", "Hiragino Maru Gothic ProN", sans-serif;
+    --font-body: "Futehodo-MaruGothic", "Hiragino Maru Gothic ProN", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    overflow-x:hidden;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--gradient);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom: calc(64px + var(--safe-bottom));
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .container{width:100%;max-width:640px;margin:0 auto;padding:0 20px;}
+
+  .btn{
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:12px 22px; min-height:44px; border-radius:999px;
+    font-family:var(--font-display); font-weight:400; font-size:.95rem;
+    text-decoration:none; border:none; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-label{display:inline-block; text-align:center; transform:scaleY(1.1);}
+  .btn-primary{
+    background:linear-gradient(180deg, #FF8A5C 0%, #FF5A4E 55%, #E8323F 100%);
+    color:#fff;
+    box-shadow:0 6px 0 0 #A81F2E, 0 22px 38px -8px rgba(20,10,10,.65);
+  }
+  .btn-primary::after{
+    content:""; position:absolute; top:3px; left:6%; width:88%; height:26%;
+    background:rgba(255,255,255,.75); border-radius:999px; filter:blur(1.5px); pointer-events:none;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-poyo{animation:poyo 1.8s ease-in-out infinite; transform-origin:center bottom;}
+  @keyframes poyo{
+    0%,100%{transform:translateY(0) scale(1,1);}
+    50%{transform:translateY(-4px) scale(1.02,.98);}
+  }
+  @media (prefers-reduced-motion: reduce){ .btn-poyo{animation:none;} }
+  .btn-lg{padding:20px 36px; font-size:1.65rem; min-height:60px; width:100%; max-width:380px;}
+  .cta-wrap{display:flex; justify-content:center;}
+  .hero .cta-wrap{margin-top:36px;}
+  .cta-micro{margin:12px 0 0; text-align:center; font-size:.78rem; color:var(--ink-soft);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:78px 0 28px;
+    text-align:center;
+  }
+  .hero .pretitle{
+    font-size:.72rem; font-weight:700; color:var(--ink);
+    margin:0 0 10px;
+  }
+  .hero .eyebrow{
+    display:inline-block; font-size:.82rem; font-weight:700; letter-spacing:.08em;
+    color:var(--pink-dark); background:#fff;
+    padding:8px 22px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{
+    color:var(--ink); font-family:var(--font-display); font-weight:800;
+    font-size:clamp(1.35rem, 6vw, 2.5rem); line-height:1.3; margin:0 0 14px;
+    text-shadow:0 2px 0 rgba(255,255,255,.6);
+  }
+  .hero p.sub{
+    color:var(--ink); opacity:.85; font-size:.92rem; line-height:1.8;
+    margin:0 0 24px; font-weight:500;
+  }
+  .trust-badges{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(8px, 3vw, 20px);
+    margin:0 0 20px;
+  }
+  .badge-circle{
+    width:clamp(110px, 41vw, 184px); height:clamp(110px, 41vw, 184px); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.9); color:var(--pink-dark);
+    box-shadow:0 6px 16px -6px rgba(31,27,36,.35);
+    text-align:center; line-height:1.2;
+  }
+  .badge-circle .l1, .badge-circle .l3{font-size:clamp(.78rem, 2.4vw, 1.2rem); font-weight:700;}
+  .badge-circle .l2{font-size:clamp(1.15rem, 3.6vw, 1.84rem); font-weight:800; margin:3px 0;}
+
+  /* ---------- brand cards ---------- */
+  #brands{padding:32px 0 8px;}
+  .brand-intro{text-align:center; max-width:520px; margin:0 auto 28px;}
+  .brand-intro .tag{
+    font-size:.72rem; font-weight:700; color:var(--pink-dark); letter-spacing:.1em; text-transform:uppercase;
+  }
+  .brand-intro h2{
+    font-family:var(--font-display); font-weight:400; font-size:1.35rem; margin:8px 0 0;
+  }
+  .brand-card{
+    border-radius:26px;
+    padding:32px 24px 36px;
+    margin-bottom:28px;
+  }
+  .brand-card.mejirushi{background:linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.6) 60%);}
+  .brand-card.melojoy{background:linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.6) 60%);}
+  .brand-card.bonbon{background:linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.6) 60%);}
+  .brand-head{display:flex; align-items:baseline; gap:10px; margin-bottom:8px;}
+  .brand-name{font-family:var(--font-display); font-weight:800; font-size:1.6rem;}
+  .mejirushi .brand-name{color:var(--pink-dark);}
+  .melojoy .brand-name{color:var(--purple);}
+  .bonbon .brand-name{color:var(--blue);}
+  .brand-desc{margin:0 0 22px; font-size:.9rem; color:var(--ink-soft); line-height:1.75;}
+  .shot-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px;}
+  .shot{aspect-ratio:1;}
+  .shot img{width:100%; height:100%; object-fit:cover;}
+  .group-shot{display:flex; justify-content:center;}
+  .group-shot img{width:100%; max-width:520px; height:auto; display:block;}
+
+  /* ---------- trust ---------- */
+  #trust{padding:44px 0;}
+  .section-head{text-align:center; max-width:560px; margin:0 auto 24px;}
+  .section-head .tag{
+    font-size:.72rem; font-weight:700; color:var(--pink-dark); letter-spacing:.08em; text-transform:uppercase;
+  }
+  .section-head h2{
+    font-family:var(--font-display); font-weight:400; font-size:1.3rem; margin:8px 0 0;
+  }
+  .faq-list{display:grid; gap:10px; grid-template-columns:1fr; max-width:560px; margin:0 auto;}
+  .faq-item{background:#fff; border-radius:var(--radius-md); padding:16px 18px;}
+  .faq-q{
+    display:flex; gap:8px; margin:0 0 8px; font-weight:800; font-size:.9rem; color:var(--pink-dark);
+  }
+  .faq-q .mark{flex:0 0 auto;}
+  .faq-a{display:flex; gap:8px; margin:0; font-size:.82rem; color:var(--ink-soft); line-height:1.75;}
+  .faq-a .mark{flex:0 0 auto; font-weight:800; color:var(--purple);}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    position:relative; overflow:hidden; color:var(--ink); text-align:center; padding:56px 0;
+  }
+  .final-cta h2{
+    font-family:var(--font-display); font-size:clamp(1.3rem, 4.5vw, 1.8rem); font-weight:400; margin:0 0 10px; position:relative;
+    text-shadow:0 2px 0 rgba(255,255,255,.6);
+  }
+  .final-cta p{margin:0 0 24px; opacity:.85; position:relative; font-size:.85rem;}
+
+  /* ---------- footer ---------- */
+  footer.site-footer{color:var(--ink-soft); padding:36px 0 26px; font-size:.78rem; text-align:center;}
+  .footer-links{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; margin:0 0 18px;}
+  .footer-links a{text-decoration:none; color:var(--ink-soft); font-weight:700;}
+  .footer-links a:hover{color:var(--pink-dark);}
+  .footer-bottom{border-top:1px solid rgba(31,27,36,.15); padding-top:16px; font-size:.7rem; color:var(--ink-soft);}
+
+  /* ---------- fixed mobile CTA ---------- */
+  .fixed-cta{
+    position:fixed; left:0; right:0; bottom:0; z-index:200;
+    padding:10px 16px calc(10px + var(--safe-bottom));
+    background:rgba(255,255,255,.94); backdrop-filter:blur(10px);
+    border-top:1px solid var(--card-border);
+    transform:translateY(100%); transition:transform .25s ease;
+  }
+  .fixed-cta.is-visible{transform:translateY(0);}
+  .fixed-cta .btn-primary{width:100%;}
+  @media (min-width:768px){ .fixed-cta{display:none;} body{padding-bottom:0;} }
+
+  /* ---------- sparkle effects ---------- */
+  .sparkle-layer{position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden;}
+  .sparkle-shape{
+    clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+  }
+  .sparkle-fall{
+    position:absolute; top:-24px;
+    animation:sparkle-fall-anim linear forwards;
+  }
+  @keyframes sparkle-fall-anim{
+    0%{transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    8%{opacity:1;}
+    85%{opacity:1;}
+    100%{transform:translateY(112vh) translateX(var(--drift, 0px)) rotate(340deg); opacity:0;}
+  }
+  .sparkle-burst{
+    position:fixed; top:0; left:0;
+    pointer-events:none; z-index:10000;
+    animation:sparkle-burst-anim .7s ease-out forwards;
+  }
+  @keyframes sparkle-burst-anim{
+    0%{transform:translate(-50%,-50%) scale(.3) rotate(0deg); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--tx,0px)), calc(-50% + var(--ty,0px))) scale(1.15) rotate(200deg); opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sparkle-layer{display:none;}
+    .sparkle-burst{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- 1. ヒーロー -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <p class="pretitle">女子ガチャ情報局がトレンドをお届け！</p>
+      <span class="eyebrow">SNSで話題の新感覚ガチャ</span>
+      <h1>かわいいアイテムがいっぱい！</h1>
+      <p class="sub">メロジョイ・ボンボン・めじるしなど、人気アイテムが盛りだくさん！</p>
+      <div class="trust-badges">
+        <div class="badge-circle"><span class="l1">登録者</span><span class="l2">5万人</span><span class="l3">突破！</span></div>
+        <div class="badge-circle"><span class="l1">当選報告</span><span class="l2">5000件</span><span class="l3">以上！</span></div>
+      </div>
+      <div class="cta-wrap">
+        <a class="btn btn-primary btn-lg btn-poyo" href="https://on-gacha.com/?aff=O8znyks8" data-cta-location="hero">
+          <span class="btn-label">サイトへ行く</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ブランド紹介 -->
+  <section id="brands">
+    <div class="container">
+      <div class="brand-intro">
+        <h2>今の推し活・かわいい雑貨がここに</h2>
+      </div>
+
+      <div class="brand-card mejirushi">
+        <div class="brand-head">
+          <span class="brand-name">めじるし</span>
+        </div>
+        <p class="brand-desc">ちいかわ・サンリオ・ディズニーなど人気キャラのめじるしチャームが勢揃い。</p>
+        <div class="group-shot">
+          <img src="images/mejirushi_group.png" alt="めじるし 商品ラインナップ">
+        </div>
+      </div>
+
+      <div class="brand-card melojoy">
+        <div class="brand-head">
+          <span class="brand-name">メロジョイ</span>
+        </div>
+        <p class="brand-desc">やみつき触感のスクイーズ「メロジョイ」が登場。</p>
+        <div class="shot-grid">
+          <div class="shot"><img src="images/melojoy/melojoy_01_pizza.jpg" alt="メロジョイ ピザのお届けスクイーズ"></div>
+          <div class="shot"><img src="images/melojoy/melojoy_02_cupcake.jpg" alt="メロジョイ カップケーキスクイーズ"></div>
+          <div class="shot"><img src="images/melojoy/melojoy_03_onigiri.jpg" alt="メロジョイ おにぎりスクイーズ"></div>
+          <div class="shot"><img src="images/melojoy/melojoy_04_toast.jpg" alt="メロジョイ トーストスクイーズ"></div>
+        </div>
+      </div>
+
+      <div class="brand-card bonbon">
+        <div class="brand-head">
+          <span class="brand-name">ボンボン</span>
+        </div>
+        <p class="brand-desc">女の子に大人気のボンボンは100種類以上の品揃え。</p>
+        <div class="group-shot">
+          <img src="images/bonbon_group.png" alt="ボンボン 商品ラインナップ">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 安心・信頼 -->
+  <section id="trust">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q"><span class="mark">Q.</span>本当に無料で登録できますか？</p>
+          <p class="faq-a"><span class="mark">A.</span>はい、完全無料です。登録費・月額費・情報料など一切かかりません。サイトにアクセスするだけで今すぐ情報を確認できます。</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q"><span class="mark">Q.</span>紹介されるサイトは安全ですか？</p>
+          <p class="faq-a"><span class="mark">A.</span>はい。正規品保証・利用規約・運営実績などを独自にチェックした上で、安全と判断したサービスのみ紹介しています。怪しいサイトや詐欺サイトは一切紹介しません。</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q"><span class="mark">Q.</span>いつでも退会できますか？</p>
+          <p class="faq-a"><span class="mark">A.</span>もちろんです。サイトはいつでも自由に利用・停止できます。手続きは不要です。</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q"><span class="mark">Q.</span>個人情報は必要ですか？</p>
+          <p class="faq-a"><span class="mark">A.</span>サイトの利用に個人情報は一切不要です。名前・住所・クレジットカード番号などの個人情報の入力は求めません。安心してご登録ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 最終CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>次に当てるのは、あなたかも。</h2>
+      <p>新作アイテムをお見逃しなく</p>
+      <div class="cta-wrap">
+        <a class="btn btn-primary btn-lg" href="https://on-gacha.com/?aff=O8znyks8" data-cta-location="final">
+          <span class="btn-label">サイトへ行く</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://company.on-gacha.com/lp/shotorihiki/">特定商取引法に基づく表記</a>
+      <a href="https://on-gacha.com/privacy">プライバシーポリシー</a>
+      <a href="https://company.on-gacha.com/lp/riyoukiyaku/">利用規約</a>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> 女子ガチャ情報局. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="fixed-cta" id="fixedCta">
+  <a class="btn btn-primary" href="https://on-gacha.com/?aff=O8znyks8" data-cta-location="footer-fixed">
+    <span class="btn-label">サイトへ行く</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var fixedCta = document.getElementById("fixedCta");
+  var heroEl = document.getElementById("hero");
+  var footerEl = document.querySelector(".site-footer");
+  var footerNearby = false;
+
+  var heroObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.target === heroEl){
+        fixedCta.classList.toggle("is-visible", !entry.isIntersecting && !footerNearby);
+      }
+    });
+  }, { threshold: 0 });
+
+  var footerObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      footerNearby = entry.isIntersecting;
+      var heroGone = heroEl.getBoundingClientRect().bottom < 0;
+      fixedCta.classList.toggle("is-visible", heroGone && !footerNearby);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+
+  heroObserver.observe(heroEl);
+  footerObserver.observe(footerEl);
+
+  document.addEventListener("click", function(e){
+    var cta = e.target.closest("[data-cta-location]");
+    if(!cta) return;
+    if(window.dataLayer){
+      window.dataLayer.push({ event: "cta_click", cta_location: cta.getAttribute("data-cta-location") });
+    }
+  });
+
+  /* ---- sparkle effects ---- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduceMotion){
+    var sparkleColors = ["#FF7AA8", "#8FD3FF"];
+
+    var sparkleLayer = document.createElement("div");
+    sparkleLayer.className = "sparkle-layer";
+    document.body.appendChild(sparkleLayer);
+
+    function spawnFallingSparkle(){
+      var el = document.createElement("span");
+      el.className = "sparkle-fall sparkle-shape";
+      var color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+      var size = 10 + Math.random() * 14;
+      var duration = 6 + Math.random() * 6;
+      el.style.left = (Math.random() * 100) + "vw";
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.background = color;
+      el.style.filter = "drop-shadow(0 0 4px " + color + ")";
+      el.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
+      el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      el.style.animationDuration = duration + "s";
+      sparkleLayer.appendChild(el);
+      setTimeout(function(){ el.remove(); }, duration * 1000 + 300);
+    }
+
+    for(var i = 0; i < 10; i++){
+      setTimeout(spawnFallingSparkle, i * 220);
+    }
+    setInterval(spawnFallingSparkle, 450);
+
+    function spawnClickBurst(x, y){
+      var count = 7;
+      for(var j = 0; j < count; j++){
+        var el = document.createElement("span");
+        el.className = "sparkle-burst sparkle-shape";
+        var color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+        var angle = (Math.PI * 2 * j / count) + Math.random() * 0.6;
+        var dist = 24 + Math.random() * 34;
+        var size = 10 + Math.random() * 10;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.background = color;
+        el.style.filter = "drop-shadow(0 0 4px " + color + ")";
+        el.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+        document.body.appendChild(el);
+        (function(node){
+          setTimeout(function(){ node.remove(); }, 750);
+        })(el);
+      }
+    }
+
+    document.addEventListener("pointerdown", function(e){
+      spawnClickBurst(e.clientX, e.clientY);
+    });
+  }
+})();
+</script>
+</body>
+</html>
